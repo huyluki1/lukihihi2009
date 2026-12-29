@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nguyễn Gia Huy - Portfolio</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+html {
+scroll-behavior: smooth;
+}
+
+body {
+background-color: #f4f1ea;
+color: #111111;
+min-height: 100vh;
+padding: 96px 24px 60px;
+position: relative;
+overflow-x: hidden;
+}
+
+/* CÁC MẢNG MÀU NỀN TẠO HIỆU ỨNG XUYÊN THẤU CHO GLASSMORPHISM */
+.bg-blob {
+position: fixed;
+border-radius: 50%;
+filter: blur(65px);
+z-index: 0;
+pointer-events: none;
+opacity: 0.72;
+}
+
+.blob-1 { width: 420px; height: 420px; background: #ff6b9d; top: -100px; left: -100px; }
+.blob-2 { width: 480px; height: 480px; background: #ffd166; top: 30%; right: -120px; }
+.blob-3 { width: 400px; height: 400px; background: #a78bfa; bottom: -80px; left: 18%; }
+.blob-4 { width: 320px; height: 320px; background: #2dd4bf; top: 65%; left: -80px; }
+
+/* THANH TIẾN TRÌNH CUỘN PHONG CÁCH NEO-BRUTALISM */
+.scroll-progress {
+position: fixed;
+top: 0;
+left: 0;
+height: 8px;
+width: 0%;
+background: linear-gradient(90deg, #ff6b9d, #ffd166, #a78bfa);
+border-bottom: 3px solid #111111;
+z-index: 9999;
+transition: width 0.1s linear;
+}
+
+/* THANH ĐIỀU HƯỚNG DÍNH TRÊN CÙNG */
+.navbar {
+position: fixed;
+top: 14px;
+left: 50%;
+transform: translateX(-50%);
+width: calc(100% - 32px);
+max-width: 1320px;
+background: rgba(255, 255, 255, 0.85);
+backdrop-filter: blur(18px);
+-webkit-backdrop-filter: blur(18px);
+border: 3px solid #111111;
+border-radius: 16px;
+box-shadow: 5px 5px 0px #111111;
+padding: 10px 20px;
+display: flex;
+justify-content: space-between;
+align-items: center;
+gap: 12px;
+z-index: 999;
+flex-wrap: wrap;
+}
+
+.nav-brand {
+display: flex;
+align-items: center;
+gap: 10px;
+text-decoration: none;
+color: #111111;
+}
+
+.nav-logo {
+font-size: 1.35rem;
+font-weight: 900;
+background: #ffd166;
+border: 2.5px solid #111111;
+border-radius: 10px;
+padding: 3px 10px;
+box-shadow: 3px 3px 0px #111111;
+}
+
+.nav-name {
+font-weight: 900;
+font-size: 1.05rem;
+line-height: 1.1;
+}
+
+.nav-sub {
+display: block;
+font-size: 0.72rem;
+font-weight: 600;
+color: #444444;
+}
+
+.nav-links {
+display: flex;
+gap: 8px;
+flex-wrap: wrap;
+}
+
+.nav-links a {
+text-decoration: none;
+color: #111111;
+font-size: 0.88rem;
+font-weight: 800;
+padding: 6px 12px;
+border: 2px solid #111111;
+border-radius: 999px;
+background: #ffffff;
+box-shadow: 2px 2px 0px #111111;
+transition: all 0.15s ease;
+}
+
+.nav-links a:hover {
+background: #111111;
+color: #ffd166;
+transform: translate(-1px, -1px);
+}
+
+.main-wrapper {
+width: 100%;
+max-width: 1320px;
+margin: 0 auto;
+display: flex;
+flex-direction: column;
+gap: 36px;
+position: relative;
+z-index: 1;
+}
+
+/* KHUNG LAI NEO-BRUTALISM + GLASSMORPHISM GỐC */
+.neo-glass {
+background: rgba(255, 255, 255, 0.78);
+backdrop-filter: blur(18px);
+-webkit-backdrop-filter: blur(18px);
+border: 3px solid #111111;
+border-radius: 20px;
+box-shadow: 7px 7px 0px #111111;
+padding: 32px;
+transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.neo-glass:hover {
+transform: translate(-3px, -3px);
+box-shadow: 10px 10px 0px #111111;
+}
+
+/* NHÃN TIÊU ĐỀ CẮT DÁN KIỂU TẠP CHÍ */
+.section-badge {
+display: inline-flex;
+align-items: center;
+gap: 10px;
+font-size: 1.5rem;
+font-weight: 900;
+text-transform: uppercase;
+letter-spacing: 0.5px;
+padding: 10px 22px;
+border: 3px solid #111111;
+border-radius: 12px;
+box-shadow: 5px 5px 0px #111111;
+margin-bottom: 24px;
+color: #111111;
+}
+
+.badge-yellow { background-color: #ffd166; }
+.badge-pink { background-color: #ff99c8; }
+.badge-purple { background-color: #c4b5fd; }
+.badge-mint { background-color: #6ee7b7; }
+
+/* 1. HERO SECTION - DÒNG GIỚI THIỆU BÊN TRÁI, MẶT BÊN PHẢI */
+.hero-bento {
+display: grid;
+grid-template-columns: 1.65fr 1fr;
+gap: 28px;
+align-items: stretch;
+scroll-margin-top: 100px;
+}
+
+.hero-left {
+display: flex;
+flex-direction: column;
+gap: 18px;
+justify-content: space-between;
+}
+
+.top-tag {
+align-self: flex-start;
+background-color: #111111;
+color: #ffd166;
+font-weight: 800;
+font-size: 0.9rem;
+padding: 6px 14px;
+border-radius: 8px;
+text-transform: uppercase;
+letter-spacing: 1px;
+}
+
+.hero-left h1 {
+font-size: 3rem;
+font-weight: 900;
+line-height: 1.1;
+color: #111111;
+text-transform: uppercase;
+}
+
+.info-grid {
+display: grid;
+grid-template-columns: repeat(2, 1fr);
+gap: 12px;
+}
+
+.info-pill {
+background: rgba(255, 255, 255, 0.92);
+border: 3px solid #111111;
+border-radius: 12px;
+padding: 12px 14px;
+box-shadow: 4px 4px 0px #111111;
+display: flex;
+align-items: center;
+gap: 10px;
+font-size: 0.98rem;
+font-weight: 600;
+word-break: break-word;
+}
+
+.info-pill i {
+font-size: 1.15rem;
+width: 22px;
+text-align: center;
+}
+
+.intro-box {
+background: rgba(255, 243, 176, 0.85);
+border: 3px solid #111111;
+border-radius: 14px;
+padding: 18px 20px;
+font-size: 1.04rem;
+line-height: 1.65;
+font-weight: 500;
+box-shadow: 4px 4px 0px #111111;
+}
+
+.hero-social {
+display: flex;
+align-items: center;
+gap: 14px;
+flex-wrap: wrap;
+}
+
+.hero-social span {
+font-weight: 800;
+font-size: 1rem;
+text-transform: uppercase;
+}
+
+.social-icons {
+display: flex;
+gap: 12px;
+flex-wrap: wrap;
+}
+
+.social-btn {
+width: 46px;
+height: 46px;
+border-radius: 12px;
+border: 3px solid #111111;
+box-shadow: 4px 4px 0px #111111;
+display: flex;
+justify-content: center;
+align-items: center;
+color: #111111;
+font-size: 1.25rem;
+text-decoration: none;
+transition: all 0.15s ease;
+}
+
+.social-btn:nth-child(1) { background: #a78bfa; }
+.social-btn:nth-child(2) { background: #ff99c8; }
+.social-btn:nth-child(3) { background: #ffffff; }
+.social-btn:nth-child(4) { background: #6ee7b7; }
+.social-btn:nth-child(5) { background: #ffd166; }
+
+.social-btn:hover {
+transform: translate(-2px, -2px);
+box-shadow: 6px 6px 0px #111111;
+}
+
+.hero-right {
+display: flex;
+flex-direction: column;
+justify-content: center;
+align-items: center;
+gap: 16px;
+background: rgba(196, 181, 253, 0.55);
+}
+
+.avatar-circle {
+width: 260px;
+height: 260px;
+border-radius: 50%;
+border: 4px solid #111111;
+overflow: hidden;
+box-shadow: 8px 8px 0px #111111;
+background: #ffffff;
+display: flex;
+justify-content: center;
+align-items: center;
+text-align: center;
+color: #666666;
+font-weight: 700;
+font-size: 0.9rem;
+}
+
+.avatar-circle img {
+width: 100%;
+height: 100%;
+object-fit: cover;
+display: block;
+}
+
+.avatar-caption {
+background: #111111;
+color: #ffd166;
+font-weight: 800;
+font-size: 0.88rem;
+padding: 6px 16px;
+border-radius: 999px;
+}
+
+/* 2. HÀNH TRÌNH 3 NĂM */
+.section-anchor {
+scroll-margin-top: 100px;
+}
+
+.journey-grid {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 22px;
+}
+
+.stage-card {
+border: 3px solid #111111;
+border-radius: 16px;
+padding: 22px;
+box-shadow: 5px 5px 0px #111111;
+display: flex;
+flex-direction: column;
+gap: 12px;
+transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stage-card:hover {
+transform: translate(-3px, -3px);
+box-shadow: 8px 8px 0px #111111;
+}
+
+.stage-1 { background: rgba(255, 229, 236, 0.88); }
+.stage-2 { background: rgba(255, 243, 176, 0.88); }
+.stage-3 { background: rgba(221, 214, 254, 0.88); }
+
+.stage-label {
+align-self: flex-start;
+background: #111111;
+color: #ffffff;
+font-size: 0.85rem;
+font-weight: 800;
+padding: 5px 12px;
+border-radius: 8px;
+}
+
+.stage-card h3 {
+font-size: 1.3rem;
+font-weight: 900;
+line-height: 1.3;
+}
+
+.stage-card p {
+font-size: 0.98rem;
+line-height: 1.62;
+color: #222222;
+}
+
+.stage-foot {
+margin-top: auto;
+padding-top: 10px;
+border-top: 2px dashed #111111;
+font-size: 0.92rem;
+font-weight: 700;
+display: flex;
+flex-direction: column;
+gap: 6px;
+}
+
+/* 3. 6 CLB THPT HÒN GAI - DẢI MÀU TRÊN + AVATAR TRÒN GỌN + GIỚI THIỆU 3 DÒNG */
+.club-grid {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 24px;
+}
+
+.club-card-v2 {
+background: #ffffff;
+border: 3px solid #111111;
+border-radius: 20px;
+overflow: hidden;
+box-shadow: 6px 6px 0px #111111;
+display: flex;
+flex-direction: column;
+transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.club-card-v2:hover {
+transform: translate(-3px, -3px);
+box-shadow: 9px 9px 0px #111111;
+}
+
+.club-banner {
+height: 92px;
+border-bottom: 3px solid #111111;
+}
+
+.banner-1 { background: #7dd3fc; }
+.banner-2 { background: #fda4af; }
+.banner-3 { background: #fbcfe8; }
+.banner-4 { background: #86efac; }
+.banner-5 { background: #93c5fd; }
+.banner-6 { background: #5eead4; }
+
+.club-body {
+padding: 0 20px 22px;
+display: flex;
+flex-direction: column;
+flex: 1;
+gap: 10px;
+}
+
+.club-avatar {
+width: 76px;
+height: 76px;
+border-radius: 50%;
+border: 2.5px solid #111111;
+background: #f4f1ea;
+margin-top: -38px;
+overflow: hidden;
+box-shadow: 3px 3px 0px #111111;
+display: flex;
+justify-content: center;
+align-items: center;
+font-size: 0.72rem;
+font-weight: 800;
+color: #555555;
+text-align: center;
+padding: 3px;
+}
+
+.club-avatar img {
+width: 100%;
+height: 100%;
+object-fit: cover;
+display: block;
+}
+
+.club-body h3 {
+font-size: 1.24rem;
+font-weight: 900;
+line-height: 1.25;
+color: #111111;
+}
+
+.club-sub {
+font-size: 0.88rem;
+font-weight: 700;
+color: #444444;
+}
+
+.club-desc-lines {
+list-style: none;
+display: flex;
+flex-direction: column;
+gap: 5px;
+font-size: 0.94rem;
+line-height: 1.5;
+color: #222222;
+margin-top: 2px;
+}
+
+.club-desc-lines li {
+padding-left: 14px;
+position: relative;
+}
+
+.club-desc-lines li::before {
+content: "•";
+position: absolute;
+left: 0;
+font-weight: 900;
+color: #111111;
+}
+
+.club-meta {
+margin-top: auto;
+padding-top: 10px;
+font-size: 0.88rem;
+font-weight: 800;
+color: #111111;
+}
+
+.club-fb-btn {
+display: inline-flex;
+align-items: center;
+justify-content: center;
+gap: 6px;
+align-self: flex-start;
+margin-top: 4px;
+padding: 8px 16px;
+background: #f4f1ea;
+color: #111111;
+font-size: 0.88rem;
+font-weight: 800;
+text-decoration: none;
+border: 2.5px solid #111111;
+border-radius: 999px;
+box-shadow: 3px 3px 0px #111111;
+transition: all 0.15s ease;
+}
+
+.club-fb-btn:hover {
+background: #ffd166;
+transform: translate(-2px, -2px);
+box-shadow: 5px 5px 0px #111111;
+}
+
+/* 4. SỞ THÍCH BENTO 2x2 */
+.hobby-grid {
+display: grid;
+grid-template-columns: repeat(2, 1fr);
+gap: 22px;
+}
+
+.hobby-card {
+background: rgba(255, 255, 255, 0.9);
+border: 3px solid #111111;
+border-radius: 16px;
+padding: 20px;
+box-shadow: 5px 5px 0px #111111;
+display: flex;
+flex-direction: column;
+gap: 14px;
+transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hobby-card:hover {
+transform: translate(-3px, -3px);
+box-shadow: 8px 8px 0px #111111;
+}
+
+.hobby-top {
+display: flex;
+justify-content: space-between;
+align-items: center;
+gap: 10px;
+}
+
+.hobby-top h3 {
+font-size: 1.35rem;
+font-weight: 900;
+}
+
+.hobby-tag {
+border: 2px solid #111111;
+font-size: 0.82rem;
+font-weight: 800;
+padding: 4px 12px;
+border-radius: 20px;
+}
+
+.tag-1 { background: #ff99c8; }
+.tag-2 { background: #ffd166; }
+.tag-3 { background: #c4b5fd; }
+.tag-4 { background: #6ee7b7; }
+
+.hobby-img {
+width: 100%;
+height: 190px;
+border: 3px solid #111111;
+border-radius: 12px;
+overflow: hidden;
+background: #f4f1ea;
+display: flex;
+justify-content: center;
+align-items: center;
+font-weight: 700;
+color: #666666;
+}
+
+.hobby-img img {
+width: 100%;
+height: 100%;
+object-fit: cover;
+display: block;
+}
+
+.hobby-desc {
+font-size: 0.98rem;
+line-height: 1.6;
+color: #222222;
+}
+
+/* 5. VIDEO NHÚNG */
+.video-box {
+position: relative;
+width: 100%;
+padding-bottom: 45%;
+height: 0;
+border: 4px solid #111111;
+border-radius: 16px;
+overflow: hidden;
+box-shadow: 7px 7px 0px #111111;
+background: #000000;
+}
+
+.video-box iframe {
+position: absolute;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+border: 0;
+}
+
+.video-fallback {
+margin-top: 16px;
+display: inline-flex;
+align-items: center;
+gap: 8px;
+padding: 10px 16px;
+background: #ffd166;
+color: #111111;
+font-weight: 800;
+text-decoration: none;
+border: 3px solid #111111;
+border-radius: 10px;
+box-shadow: 4px 4px 0px #111111;
+}
+
+.video-fallback:hover {
+transform: translate(-2px, -2px);
+box-shadow: 6px 6px 0px #111111;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1024px) {
+.hero-bento {
+grid-template-columns: 1fr;
+}
+.journey-grid {
+grid-template-columns: 1fr;
+}
+.club-grid {
+grid-template-columns: repeat(2, 1fr);
+}
+.info-grid {
+grid-template-columns: 1fr;
+}
+}
+
+@media (max-width: 720px) {
+body {
+padding: 132px 14px 40px;
+}
+.neo-glass {
+padding: 22px 18px;
+}
+.hero-left h1 {
+font-size: 2.2rem;
+}
+.club-grid {
+grid-template-columns: 1fr;
+}
+.club-avatar {
+width: 68px;
+height: 68px;
+margin-top: -34px;
+}
+.hobby-grid {
+grid-template-columns: 1fr;
+}
+.video-box {
+padding-bottom: 56.25%;
+}
+}
+</style>
+</head>
+<body>
+
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<div class="bg-blob blob-1"></div>
+<div class="bg-blob blob-2"></div>
+<div class="bg-blob blob-3"></div>
+<div class="bg-blob blob-4"></div>
+
+<nav class="navbar">
+<a href="#gioi-thieu" class="nav-brand">
+<span class="nav-logo">GH.</span>
+<div>
+<span class="nav-name">Nguyễn Gia Huy</span>
+<span class="nav-sub">Personal Website</span>
+</div>
+</a>
+<div class="nav-links">
+<a href="#gioi-thieu">Giới thiệu</a>
+<a href="#ky-niem">Hành trình</a>
+<a href="#clb">Câu lạc bộ</a>
+<a href="#so-thich">Sở thích</a>
+<a href="#video">Âm nhạc</a>
+</div>
+</nav>
+
+<div class="main-wrapper">
+
+<div class="hero-bento" id="gioi-thieu">
+<section class="neo-glass hero-left">
+<span class="top-tag">⚡ Hồ sơ cá nhân • 12A6 THPT Hòn Gai</span>
+<h1>Nguyễn Gia Huy</h1>
+
+<div class="info-grid">
+<div class="info-pill">
+<i class="fas fa-birthday-cake"></i>
+<span>02/08/2009</span>
+</div>
+<div class="info-pill">
+<i class="fas fa-graduation-cap"></i>
+<span>Lớp 12A6 - THPT Hòn Gai</span>
+</div>
+<div class="info-pill">
+<i class="fas fa-envelope"></i>
+<span>nguyengiahuy02082009@gmail.com</span>
+</div>
+<div class="info-pill">
+<i class="fas fa-map-marker-alt"></i>
+<span>Hạ Long, Quảng Ninh</span>
+</div>
+</div>
+
+<div class="intro-box">
+Xin chào! Mình là Nguyễn Gia Huy, học sinh lớp 12A6 trường THPT Hòn Gai. Đây là góc nhỏ cá nhân lưu giữ hành trình học tập cấp ba, những câu lạc bộ năng động của trường và các sở thích gắn liền với tuổi học trò của mình. Hiện tại, mình đang tập trung ôn luyện cho kỳ thi tốt nghiệp THPT để chinh phục cánh cửa đại học mơ ước.
+</div>
+
+<div class="hero-social">
+<span>Kết nối:</span>
+<div class="social-icons">
+<a href="https://facebook.com" target="_blank" class="social-btn" title="Facebook">
+<i class="fab fa-facebook-f"></i>
+</a>
+<a href="https://instagram.com" target="_blank" class="social-btn" title="Instagram">
+<i class="fab fa-instagram"></i>
+</a>
+<a href="https://threads.net" target="_blank" class="social-btn" title="Threads">
+<i class="fab fa-threads"></i>
+</a>
+<a href="https://tiktok.com" target="_blank" class="social-btn" title="TikTok">
+<i class="fab fa-tiktok"></i>
+</a>
+<a href="https://github.com/huyluki1" target="_blank" class="social-btn" title="GitHub">
+<i class="fab fa-github"></i>
+</a>
+</div>
+</div>
+</section>
+
+<section class="neo-glass hero-right">
+<div class="avatar-circle">
+<img src="avatar.jpg" alt="avatar.jpg">
+</div>
+<span class="avatar-caption">12A6 • THPT Hòn Gai</span>
+</section>
+</div>
+
+<section class="neo-glass section-anchor" id="ky-niem">
+<div class="section-badge badge-yellow">
+<i class="fas fa-route"></i> Hành trình học tập
+</div>
+
+<div class="journey-grid">
+<div class="stage-card stage-1">
+<span class="stage-label">Lớp 10 • 2024 - 2025</span>
+<h3>Khởi đầu mới tại THPT Hòn Gai</h3>
+<p>Làm quen với môi trường học tập năng động, thầy cô tận tâm và những người bạn mới cùng lớp. Xây dựng nền tảng kiến thức cơ bản và khám phá thế mạnh của bản thân.</p>
+<div class="stage-foot">
+<span>✓ Thích nghi môi trường THPT</span>
+<span>✓ Xây dựng thói quen tự học</span>
+</div>
+</div>
+
+<div class="stage-card stage-2">
+<span class="stage-label">Lớp 11 • 2025 - 2026</span>
+<h3>Bứt phá kiến thức & Định hướng</h3>
+<p>Tập trung chuyên sâu vào các môn học trọng tâm, rèn luyện tư duy giải quyết vấn đề. Bắt đầu tìm hiểu HTML, CSS cơ bản để tự tay tạo nên trang web cá nhân này.</p>
+<div class="stage-foot">
+<span>✓ Củng cố kiến thức chuyên sâu</span>
+<span>✓ Khám phá thiết kế web cơ bản</span>
+</div>
+</div>
+
+<div class="stage-card stage-3">
+<span class="stage-label">Lớp 12 • 2026 - 2027</span>
+<h3>Tăng tốc & Chinh phục Đại học</h3>
+<p>Chặng nước rút quan trọng nhất tại lớp 12A6. Hệ thống hóa toàn bộ kiến thức, luyện đề mỗi ngày với tinh thần kỷ luật để sẵn sàng cho kỳ thi tốt nghiệp THPT.</p>
+<div class="stage-foot">
+<span>✓ Mục tiêu: Đỗ nguyện vọng 1</span>
+<span>✓ Kiên trì và nỗ lực mỗi ngày</span>
+</div>
+</div>
+</div>
+</section>
+
+<section class="neo-glass section-anchor" id="clb">
+<div class="section-badge badge-pink">
+<i class="fas fa-users"></i> CLB nổi bật THPT Hòn Gai
+</div>
+
+<div class="club-grid">
+<div class="club-card-v2">
+<div class="club-banner banner-1"></div>
+<div class="club-body">
+<div class="club-avatar">
+<img src="clb1.jpg" alt="clb1.jpg">
+</div>
+<h3>Hòn Gai 360</h3>
+<span class="club-sub">Nhiếp ảnh và kỹ thuật video</span>
+<ul class="club-desc-lines">
+<li>Câu lạc bộ nhiếp ảnh và kỹ thuật video của THPT Hòn Gai.</li>
+<li>Phụ trách ghi hình, dựng clip và bắt trọn khoảnh khắc sự kiện.</li>
+<li>Điểm hẹn cho những bạn thích góc máy, ánh sáng và hậu kỳ.</li>
+</ul>
+<div class="club-meta">1,2K người theo dõi</div>
+<a href="https://www.facebook.com" target="_blank" class="club-fb-btn">Tìm trên Facebook ↗</a>
+</div>
+</div>
+
+<div class="club-card-v2">
+<div class="club-banner banner-2"></div>
+<div class="club-body">
+<div class="club-avatar">
+<img src="clb2.jpg" alt="clb2.jpg">
+</div>
+<h3>Đội Văn Nghệ - Hon Gai Art Club</h3>
+<span class="club-sub">Tổ chức thanh niên • Gen10</span>
+<ul class="club-desc-lines">
+<li>Đội văn nghệ chính thức quy tụ các bạn trẻ đam mê biểu diễn.</li>
+<li>Đảm nhận ca hát, vũ đạo và tiết mục điểm nhấn lễ hội trường.</li>
+<li>Môi trường rèn bản lĩnh sân khấu và gắn kết tinh thần tập thể.</li>
+</ul>
+<div class="club-meta">5,8K người theo dõi</div>
+<a href="https://www.facebook.com" target="_blank" class="club-fb-btn">Tìm trên Facebook ↗</a>
+</div>
+</div>
+
+<div class="club-card-v2">
+<div class="club-banner banner-3"></div>
+<div class="club-body">
+<div class="club-avatar">
+<img src="clb3.jpg" alt="clb3.jpg">
+</div>
+<h3>HG Radio</h3>
+<span class="club-sub">CLB Phát Thanh THPT Hòn Gai</span>
+<ul class="club-desc-lines">
+<li>Câu lạc bộ phát thanh và truyền thông nội bộ của trường.</li>
+<li>Sản xuất bản tin, số radio chủ đề và tuyển chọn nhạc học đường.</li>
+<li>Không gian chia sẻ giọng nói, cảm xúc và câu chuyện tuổi học trò.</li>
+</ul>
+<div class="club-meta">3,4K người theo dõi</div>
+<a href="https://www.facebook.com" target="_blank" class="club-fb-btn">Tìm trên Facebook ↗</a>
+</div>
+</div>
+
+<div class="club-card-v2">
+<div class="club-banner banner-4"></div>
+<div class="club-body">
+<div class="club-avatar">
+<img src="clb4.jpg" alt="clb4.jpg">
+</div>
+<h3>CLB Sách và Phim ảnh</h3>
+<span class="club-sub">Dịch vụ viết • THPT Hòn Gai</span>
+<ul class="club-desc-lines">
+<li>Góc nhỏ dành cho học sinh yêu đọc sách, điện ảnh và viết lách.</li>
+<li>Thường xuyên review tác phẩm, trao đổi góc nhìn và sinh hoạt.</li>
+<li>Nuôi dưỡng sự tinh tế, vốn từ và khả năng cảm thụ nghệ thuật.</li>
+</ul>
+<div class="club-meta">599 người theo dõi</div>
+<a href="https://www.facebook.com" target="_blank" class="club-fb-btn">Tìm trên Facebook ↗</a>
+</div>
+</div>
+
+<div class="club-card-v2">
+<div class="club-banner banner-5"></div>
+<div class="club-body">
+<div class="club-avatar">
+<img src="clb5.jpg" alt="clb5.jpg">
+</div>
+<h3>Hòn Gai Basketball Club</h3>
+<span class="club-sub">Đội thể thao của trường</span>
+<ul class="club-desc-lines">
+<li>Đội bóng rổ đại diện tinh thần thể thao năng động của trường.</li>
+<li>Tập luyện thể lực, chiến thuật và cọ xát qua giải đấu giao hữu.</li>
+<li>Nơi rèn sự bền bỉ, kỷ luật và tinh thần đồng đội trên sân.</li>
+</ul>
+<div class="club-meta">1,6K người theo dõi</div>
+<a href="https://www.facebook.com" target="_blank" class="club-fb-btn">Tìm trên Facebook ↗</a>
+</div>
+</div>
+
+<div class="club-card-v2">
+<div class="club-banner banner-6"></div>
+<div class="club-body">
+<div class="club-avatar">
+<img src="clb6.jpg" alt="clb6.jpg">
+</div>
+<h3>Hon Gai English Club</h3>
+<span class="club-sub">CLB Tiếng Anh • THPT Hòn Gai</span>
+<ul class="club-desc-lines">
+<li>Câu lạc bộ tiếng Anh tạo sân chơi để học sinh thể hiện năng lực.</li>
+<li>Cơ hội giao lưu, thuyết trình và phản xạ tiếng Anh tự nhiên.</li>
+<li>Rèn sự tự tin, mở rộng vốn từ và kết nối bạn bè cùng sở thích.</li>
+</ul>
+<div class="club-meta">1,2K người theo dõi</div>
+<a href="https://www.facebook.com" target="_blank" class="club-fb-btn">Tìm trên Facebook ↗</a>
+</div>
+</div>
+</div>
+</section>
+
+<section class="neo-glass section-anchor" id="so-thich">
+<div class="section-badge badge-purple">
+<i class="fas fa-star"></i> Sở thích & Đam mê
+</div>
+
+<div class="hobby-grid">
+<div class="hobby-card">
+<div class="hobby-top">
+<h3>🎨 Vẽ & Sáng tạo</h3>
+<span class="hobby-tag tag-1">Nghệ thuật</span>
+</div>
+<div class="hobby-img">
+<img src="sothich1.jpg" alt="sothich1.jpg">
+</div>
+<p class="hobby-desc">Phác họa tự do và sáng tạo ý tưởng mỗi khi rảnh rỗi giúp mình rèn sự tỉ mỉ và giải tỏa áp lực học tập cực kỳ hiệu quả.</p>
+</div>
+
+<div class="hobby-card">
+<div class="hobby-top">
+<h3>🎮 Chơi game</h3>
+<span class="hobby-tag tag-2">Giải trí</span>
+</div>
+<div class="hobby-img">
+<img src="sothich2.jpg" alt="sothich2.jpg">
+</div>
+<p class="hobby-desc">Chơi Liên Quân Mobile cùng bạn bè sau giờ học giúp thư giãn đầu óc, rèn phản xạ nhanh và khả năng phối hợp đồng đội.</p>
+</div>
+
+<div class="hobby-card">
+<div class="hobby-top">
+<h3>🎬 Xem phim</h3>
+<span class="hobby-tag tag-3">Điện ảnh</span>
+</div>
+<div class="hobby-img">
+<img src="sothich3.jpg" alt="sothich3.jpg">
+</div>
+<p class="hobby-desc">Đam mê các bộ phim hành động, viễn tưởng và hoạt hình có cốt truyện sâu sắc, mang lại nhiều góc nhìn mới mẻ.</p>
+</div>
+
+<div class="hobby-card">
+<div class="hobby-top">
+<h3>🎧 Nghe nhạc</h3>
+<span class="hobby-tag tag-4">K-Pop & Chill</span>
+</div>
+<div class="hobby-img">
+<img src="sothich4.jpg" alt="sothich4.jpg">
+</div>
+<p class="hobby-desc">Âm nhạc luôn đồng hành cùng mình trong lúc học bài lẫn nghỉ ngơi. Đặc biệt yêu thích các nhóm nhạc K-Pop như NMIXX, IVE, aespa.</p>
+</div>
+</div>
+</section>
+
+<section class="neo-glass section-anchor" id="video">
+<div class="section-badge badge-mint">
+<i class="fab fa-youtube"></i> MV Yêu thích: NMIXX - Crescendo
+</div>
+<div class="video-box">
+<iframe src="https://www.youtube.com/embed/-SEKt_0pdHM?rel=0" title="NMIXX Crescendo M/V" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+</div>
+<a class="video-fallback" href="https://www.youtube.com/watch?v=-SEKt_0pdHM" target="_blank" rel="noopener noreferrer">
+<i class="fab fa-youtube"></i> Mở trực tiếp trên YouTube
+</a>
+</section>
+
+</div>
+
+<script>
+window.addEventListener('scroll', function() {
+const scrollTop = window.scrollY;
+const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+document.getElementById('scrollProgress').style.width = progress + '%';
+});
+</script>
+
+</body>
+</html>
